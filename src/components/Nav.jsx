@@ -10,6 +10,7 @@ const Nav = ({ setSearchData, setLoading }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchTerm, setSearchTerm] = useState("");
+  console.log(searchTerm)
 
   async function handleSubmit(formData) {
     const query = formData.get("searchInput");
@@ -45,7 +46,7 @@ const Nav = ({ setSearchData, setLoading }) => {
 
   useEffect(() => {
     fetchMovies("Spider-man");
-  }, [])
+  }, [""])
   
   return (
     <nav className="nav">

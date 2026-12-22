@@ -28,7 +28,7 @@ const MovieDetails = () => {
   }
 
   useEffect(() => {
-    getMovieDetails();
+    getMovieDetails("");
   }, [imdbID]);
 
   if (loading) {
