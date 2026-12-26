@@ -1,4 +1,4 @@
-import React, { useEffect, useState} from "react";
+import React, { useCallback, useEffect, useState} from "react";
 import { Link, useParams } from "react-router-dom";
 import axios from "axios";
 
@@ -11,7 +11,7 @@ const MovieDetails = () => {
   const [loading, setLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
 
-  async function getMovieDetails() {
+  const getMovieDetails = useCallback(async () => {
     try {
       setLoading(true);
       const movieData = await axios.get(
@@ -25,11 +25,11 @@ const MovieDetails = () => {
         setLoading(false);
       }, 300);
     }
-  }
+  }, [imdbID]);
 
   useEffect(() => {
-    getMovieDetails("");
-  }, [imdbID]);
+    getMovieDetails();
+  }, [getMovieDetails]);
 
   if (loading) {
     return (

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import logo from "../assets/fes-logo.png";
 import axios from "axios";
 import { useNavigate, useLocation } from "react-router-dom"
@@ -12,41 +12,42 @@ const Nav = ({ setSearchData, setLoading }) => {
   const [searchTerm, setSearchTerm] = useState("");
   console.log(searchTerm)
 
+  const fetchMovies = useCallback(
+    async (query) => {
+      setLoading(true);
+
+      try {
+        const { data } = await axios.get(
+          `https://www.omdbapi.com/?apikey=${API_KEY}&s=${query}`
+        );
+
+        setSearchData({
+          results: data.Search || [],
+          query: query,
+        });
+      } catch (error) {
+        console.error("Error fetching movies:", error);
+      } finally {
+        setTimeout(() => {
+          setLoading(false);
+        }, 300);
+      }
+    },
+    [setLoading, setSearchData]
+  );
+
   async function handleSubmit(formData) {
     const query = formData.get("searchInput");
     setSearchTerm(query);
     fetchMovies(query);
     if (location.pathname !== "/") {
-      navigate("/")
+      navigate("/");
     }
   }
 
-  async function fetchMovies(query) {
-    setLoading(true);
-    
-    try {
-      const { data } = await axios.get(
-        `https://www.omdbapi.com/?apikey=${API_KEY}&s=${query}`
-      );
-
-      // https://www.ombapi.com/?s=${query}&apikey=${API_KEY},
-      
-      setSearchData({
-        results: data.Search || [],
-        query: query,
-      })
-    } catch (error) {
-      console.error("Error fetching movies:", error);
-    } finally {
-      setTimeout(() => {
-        setLoading(false);
-      }, 300);
-    }
-  }  
-
   useEffect(() => {
-    fetchMovies("Spider-man");
-  }, [""])
+    fetchMovies("Godzilla");
+  }, [fetchMovies]);
   
   return (
     <nav className="nav">
